@@ -1,5 +1,5 @@
 ---
-
+import Hello from '../components/Hello.tsx';
 ---
 
 <html lang="en">
@@ -12,6 +12,14 @@
 		<title>Astro</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<h1>Astro + React</h1>
+
+		<!-- 1. Server-rendered, ZERO JS shipped (button dead) -->
+		<h2>static (0 JS)</h2>
+		<Hello name="server" />
+
+		<!-- 2. Island: hydrated, JS shipped only for this -->
+		<h2>island (client:load)</h2>
+		<Hello name="client" client:load />
 	</body>
 </html>
