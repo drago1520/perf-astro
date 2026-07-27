@@ -1,25 +1,26 @@
 ---
-import Hello from '../components/Hello.tsx';
+// "frontmatter section" - server; top level await
+import { z } from "astro/zod";
+import Hello from "../components/Hello.tsx";
+import Layout from "@/layouts/layout.astro";
+const res = z.object({ test: z.string() }).parse({ test: "23r2332" });
+console.log(res);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro + React</h1>
-
-		<!-- 1. Server-rendered, ZERO JS shipped (button dead) -->
-		<h2>static (0 JS)</h2>
-		<Hello name="server" />
-
-		<!-- 2. Island: hydrated, JS shipped only for this -->
-		<h2>island (client:load)</h2>
-		<Hello name="client" client:load />
-	</body>
-</html>
+<Layout title="Astro + React">
+  
+  <div class="space-y-8">
+      <h1>Astro + React</h1>
+      <!-- 1. Server-rendered, ZERO JS shipped (button dead) -->
+      <div>
+        <h2>static (0 JS)</h2>
+        <Hello name="server" />
+      </div>
+      <!-- 2. Island: hydrated, JS shipped only for this -->
+      <div>
+        <h2>island (client:load)</h2>
+        <Hello name="client" client:load />
+      </div>
+      <a href="./form">Form</a>
+    </div>
+</Layout>

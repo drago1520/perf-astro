@@ -1,0 +1,19 @@
+---
+import { BugReportForm } from "@/components/Form";
+import "../styles/global.css";
+import { Toaster } from "@/components/ui/sonner";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bug Report</title>
+  </head>
+  <body>
+    <main class="flex min-h-svh items-center justify-center p-6">
+      <BugReportForm client:load />
+      <Toaster client:load />
+    </main>
+  </body>
+</html>

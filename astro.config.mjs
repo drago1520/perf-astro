@@ -1,12 +1,19 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
-import Sonda from 'sonda/astro'
+import node from '@astrojs/node';
+import tailwindcss from '@tailwindcss/vite';
+
+import preact from '@astrojs/preact';
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [react(), Sonda({})],
+  integrations: [preact({compat: true})],
   vite: {
     build: {sourcemap: true},
-  }
+    plugins: [tailwindcss()]
+  },
+  output: 'server',
+  adapter: node({
+    mode: 'standalone'
+  })
 });
